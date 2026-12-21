@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ficha">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Ficha de treino</title>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#d1d5db;--acc:#c2410c;--bg:#f3f4f6}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;font-weight:600;font-size:14px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.arm{color:#b91c1c;border-color:#b91c1c}
+.hint{color:var(--mut);font-size:13px;margin:4px 0 10px}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.band{background:#111827;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.band h1{margin:0;font-size:20px;letter-spacing:.1em}
+.band span{font-size:12px;opacity:.8}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.fields .wide{grid-column:1/-1}
+label{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:2px}
+input,select{width:100%;font:inherit;border:1px solid var(--line);border-radius:6px;padding:7px;background:#fff;color:inherit}
+.day{padding:14px 16px;border-bottom:1px solid var(--line)}
+.dayh{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.dayh input{font-weight:700;font-size:16px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{background:#f3f4f6;font-size:11px;text-transform:uppercase;text-align:left;padding:6px;border:1px solid var(--line)}
+td{border:1px solid var(--line);padding:3px;vertical-align:top}
+td input,td select{border:0;padding:6px 5px}
+td.n{text-align:center;font-weight:700;color:var(--mut);vertical-align:middle;width:30px}
+td.ctl{white-space:nowrap;width:104px;vertical-align:middle;text-align:center}
+td.ctl button{padding:4px 8px;font-size:13px}
+.empty{color:var(--mut);text-align:center;padding:16px;border:1px dashed var(--line);border-radius:8px}
+.add{margin-top:10px}
+.pv,.pronly{display:none}
+.foot{padding:10px 16px;color:var(--mut);font-size:12px}
+@media print{
+@page{size:A4 landscape;margin:10mm}
+body{background:#fff;font-size:11pt}
+.noprint{display:none!important}
+.wrap{max-width:none;padding:0}
+.sheet{border:0;border-radius:0}
+.band,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.fields{border:0;padding:8px 0}
+.day{page-break-after:always;border:0;padding:8px 0}
+.day.last{page-break-after:auto}
+.fields input,td input,td select,.dayh input{display:none}
+.pv{display:block;white-space:pre-wrap;padding:3px;min-height:1.3em}
+.fields .pv{border-bottom:1px solid #111}
+.pronly{display:block;margin:6px 0;font-size:10.5pt}
+.dayh .pv{font-weight:700;font-size:14pt}
+table{min-width:0}
+td,th{border:1px solid #111}
+.tw{overflow:visible}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar noprint" id="bar"></div>
+<div class="hint noprint" id="msg">Dados salvos somente neste navegador. Para o PDF: toque em Exportar PDF e, na janela de impressão, escolha “Salvar como PDF”.</div>
+<div class="sheet" id="sheet"></div>
+</div>
+<datalist id="exlist"></datalist>
+<script>
+const LIB={
+"COSTAS":["Puxada na frente","Barra fixa","Remada alta","Remada baixa","Remada unilateral com halteres","Remada curvada com barra","Remada sentada com apoio no peito","Pulldown com corda","Levantamento terra"],
+"BÍCEPS":["Rosca direta com barra","Rosca alternada com halteres","Rosca inclinada com halteres","Rosca martelo com halteres","Rosca Scott","Rosca no cabo"],
+"TRÍCEPS":["Tríceps corda no cabo","Tríceps barra no cabo","Tríceps testa","Tríceps francês","Mergulho entre bancos","Supino fechado"],
+"PEITO":["Supino reto com barra","Supino reto com halteres","Supino inclinado com halteres","Peck deck","Crucifixo com halteres","Crossover no cabo","Flexão de braços"],
+"OMBROS":["Desenvolvimento com halteres","Desenvolvimento na máquina","Elevação lateral com halteres","Elevação lateral no cabo","Elevação frontal","Crucifixo inverso","Encolhimento com halteres"],
+"PERNAS":["Agachamento livre","Leg press 45°","Cadeira extensora","Mesa flexora","Stiff com barra","Afundo com halteres","Agachamento búlgaro","Cadeira abdutora","Elevação pélvica","Panturrilha em pé","Panturrilha sentado"],
+"ABDÔMEN":["Abdominal na máquina","Abdominal infra no solo","Elevação de pernas na barra","Abdominal no cabo","Prancha"]};
+const GR=Object.keys(LIB),EXG={};
+GR.forEach(g=>LIB[g].forEach(n=>EXG[n.toLowerCase()]=g));
+const dl=document.getElementById("exlist");
+GR.forEach(g=>LIB[g].forEach(n=>{const o=document.createElement("option");o.value=n;o.label=g;dl.append(o)}));
+const KEY="ficha_treino_v1";
+const blank=()=>({cliente:"",personal:"",cref:"",academia:"",objetivo:"",inicio:"",reavaliacao:"",obs:"",days:[{nome:"Treino A",exs:[]}]});
+function clean(x){const b=blank();if(!x||typeof x!=="object")return b;
+const S=v=>typeof v==="string"?v.slice(0,300):"";
+["cliente","personal","cref","academia","objetivo","inicio","reavaliacao","obs"].forEach(k=>b[k]=S(x[k]));
+if(Array.isArray(x.days)&&x.days.length)b.days=x.days.slice(0,12).map(d=>({nome:S(d&&d.nome),exs:(Array.isArray(d&&d.exs)?d.exs:[]).slice(0,40).map(e=>({g:GR.includes(e&&e.g)?e.g:"",n:S(e&&e.n),s:S(e&&e.s),r:S(e&&e.r),c:S(e&&e.c),d:S(e&&e.d),o:S(e&&e.o)}))}));
+return b}
+function load(){try{return clean(JSON.parse(localStorage.getItem(KEY)))}catch(e){return blank()}}
+let D=load(),newEx=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function h(tag,p,...k){const e=document.createElement(tag);for(const[a,v]of Object.entries(p||{})){if(a==="class")e.className=v;else if(a.startsWith("on"))e.addEventListener(a.slice(2),v);else e.setAttribute(a,v)}k.flat().forEach(c=>{if(c!=null)e.append(c.nodeType?c:document.createTextNode(c))});return e}
+const dmy=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?m[3]+"/"+m[2]+"/"+m[1]:v||""};
+const msg=t=>{document.getElementById("msg").textContent=t};
+function upd(){document.title="Ficha de treino"+(D.cliente?" - "+D.cliente:"");
+document.querySelectorAll(".pnc").forEach(e=>e.textContent=D.cliente);
+document.querySelectorAll(".pnp").forEach(e=>e.textContent=D.personal+(D.cref?" · CREF "+D.cref:""));
+document.querySelectorAll(".pnd").forEach(e=>e.textContent=dmy(D.inicio))}
+function inp(o,k,a){const pv=h("span",{class:"pv"},a.type==="date"?dmy(o[k]):o[k]);const el=h("input",a);el.value=o[k];
+el.oninput=()=>{o[k]=el.value;pv.textContent=a.type==="date"?dmy(el.value):el.value;save();upd()};return[el,pv]}
+function fld(lbl,k,a,wide){return h("div",{class:wide?"wide":""},h("label",{},lbl),inp(D,k,a||{type:"text"}))}
+function sel(o,k){const pv=h("span",{class:"pv"},o[k]);const el=h("select",{"aria-label":"Grupo muscular"},h("option",{value:""},"—"),GR.map(g=>h("option",{value:g},g)));el.value=o[k];
+el.onchange=()=>{o[k]=el.value;pv.textContent=el.value;save()};return[el,pv]}
+function armBtn(txt,fn,cls){const b=h("button",{class:cls||""},txt);let on=false;
+b.onclick=()=>{if(!on){on=true;b.textContent="Toque de novo";b.classList.add("arm");setTimeout(()=>{on=false;b.textContent=txt;b.classList.remove("arm")},3000)}else fn()};return b}
+function slug(s){return(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function saveFile(){const b=new Blob([JSON.stringify(D,null,1)],{type:"application/json"}),u=URL.createObjectURL(b),a=h("a",{href:u,download:"ficha-"+(slug(D.cliente)||"treino")+".json"});
+document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);msg("Arquivo da ficha baixado.")}
+function openFile(f){if(!f)return;f.text().then(t=>{try{D=clean(JSON.parse(t));save();render();msg("Ficha aberta.")}catch(e){msg("Arquivo inválido.")}})}
+function render(){
+const bar=document.getElementById("bar");bar.textContent="";
+const fi=h("input",{type:"file",accept:".json,application/json",style:"display:none"});fi.onchange=()=>{openFile(fi.files[0]);fi.value=""};
+bar.append(h("button",{class:"pri",onclick:()=>{upd();window.print()}},"Exportar PDF"),h("button",{onclick:saveFile},"Salvar arquivo"),h("button",{onclick:()=>fi.click()},"Abrir arquivo"),fi,
+armBtn("Nova ficha",()=>{D=blank();save();render();msg("Ficha nova criada.")}));
+const sh=document.getElementById("sheet");sh.textContent="";
+sh.append(h("div",{class:"band"},h("h1",{},"FICHA DE TREINO"),h("span",{},"Musculação")),
+h("div",{class:"fields"},fld("Cliente","cliente",{type:"text",placeholder:"Nome do cliente"}),fld("Personal / professor","personal",{type:"text",placeholder:"Nome do personal"}),fld("CREF","cref",{type:"text"}),fld("Academia","academia",{type:"text"}),fld("Objetivo","objetivo",{type:"text"}),fld("Início","inicio",{type:"date"}),fld("Reavaliação","reavaliacao",{type:"date"}),fld("Observações gerais","obs",{type:"text"},true)));
+D.days.forEach((d,di)=>{
+const nm=inp(d,"nome",{type:"text","aria-label":"Nome do treino",placeholder:"Nome do treino"});
+const rows=d.exs.map((ex,i)=>{
+const g=sel(ex,"g"),n=inp(ex,"n",{type:"text",list:"exlist",placeholder:"Exercício","aria-label":"Exercício"}),s=inp(ex,"s",{type:"text",placeholder:"3","aria-label":"Séries"}),r=inp(ex,"r",{type:"text",placeholder:"10–12","aria-label":"Repetições"}),c=inp(ex,"c",{type:"text",placeholder:"kg","aria-label":"Carga"}),dd=inp(ex,"d",{type:"text",placeholder:"60 s","aria-label":"Descanso"}),o=inp(ex,"o",{type:"text",placeholder:"Observações","aria-label":"Observações"});
+if(ex===newEx){n[0].setAttribute("data-new","1");newEx=null}
+n[0].onchange=()=>{const gg=EXG[ex.n.trim().toLowerCase()];if(gg&&!ex.g){ex.g=gg;save();render()}};
+const mv=k=>{const j=i+k;if(j<0||j>=d.exs.length)return;[d.exs[i],d.exs[j]]=[d.exs[j],d.exs[i]];save();render()};
+return h("tr",{},h("td",{class:"n"},i+1),h("td",{},g),h("td",{style:"min-width:200px"},n),h("td",{style:"width:58px"},s),h("td",{style:"width:84px"},r),h("td",{style:"width:72px"},c),h("td",{style:"width:84px"},dd),h("td",{style:"min-width:140px"},o),
+h("td",{class:"ctl noprint"},h("button",{onclick:()=>mv(-1),"aria-label":"Subir"},"↑")," ",h("button",{onclick:()=>mv(1),"aria-label":"Descer"},"↓")," ",h("button",{onclick:()=>{d.exs.splice(i,1);save();render()},"aria-label":"Remover"},"✕")))});
+const head=h("tr",{},["Nº","Grupo","Exercício","Séries","Reps","Carga","Descanso","Observações"].map(t=>h("th",{},t)),h("th",{class:"noprint"},""));
+const tbl=d.exs.length?h("div",{class:"tw"},h("table",{},h("thead",{},head),h("tbody",{},rows))):h("div",{class:"empty noprint"},"Nenhum exercício ainda. Toque em “＋ Adicionar exercício”.");
+sh.append(h("div",{class:"day"+(di===D.days.length-1?" last":"")},
+h("div",{class:"pronly"},h("b",{},"Cliente: "),h("span",{class:"pnc"})," · ",h("b",{},"Personal: "),h("span",{class:"pnp"})," · ",h("b",{},"Início: "),h("span",{class:"pnd"})),
+h("div",{class:"dayh"},nm,D.days.length>1?armBtn("Excluir treino",()=>{D.days.splice(di,1);save();render()},"noprint"):null),tbl,
+h("button",{class:"add noprint",onclick:()=>{newEx={g:"",n:"",s:"",r:"",c:"",d:"",o:""};d.exs.push(newEx);save();render();const t=document.querySelector("[data-new]");if(t)t.focus()}},"＋ Adicionar exercício"),
+h("div",{class:"pronly",style:"margin-top:18px"},"Assinatura do personal: ______________________________    Assinatura do cliente: ______________________________")))});
+sh.append(h("div",{class:"noprint",style:"padding:0 16px 8px"},h("button",{onclick:()=>{D.days.push({nome:"Treino "+String.fromCharCode(65+D.days.length),exs:[]});save();render()}},"＋ Novo treino")),
+h("div",{class:"foot noprint"},"A ficha fica salva apenas neste navegador. Use “Salvar arquivo” para guardar ou enviar a ficha ao cliente."));
+upd()}
+render();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>

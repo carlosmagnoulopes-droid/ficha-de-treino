@@ -1,0 +1,14 @@
+FICHA DE TREINO - APLICATIVO INSTALAVEL (PWA)
+
+Estes arquivos precisam ficar em um endereco https (nao funcionam abrindo direto do celular).
+
+1) Hospedar (gratis), escolha uma opcao:
+   - Netlify Drop: acesse app.netlify.com/drop, crie uma conta gratuita e arraste a PASTA com estes arquivos.
+   - GitHub Pages ou Cloudflare Pages: envie os arquivos para um repositorio/projeto e ative a publicacao.
+2) No iPhone, abra o endereco no SAFARI.
+3) Toque em Compartilhar > "Adicionar a Tela de Inicio".
+4) O icone "Ficha" aparece na tela inicial e abre como aplicativo, tambem sem internet.
+
+Observacoes:
+- Os dados ficam salvos apenas no aparelho. Use "Salvar arquivo" para guardar copias.
+- O botao "Exportar PDF" pode nao funcionar dentro do icone instalado no iPhone. Se isso acontecer, abra o endereco direto no Safari e use Compartilhar > Imprimir, ou o proprio botao.
