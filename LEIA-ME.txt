@@ -1,14 +1,5 @@
-FICHA DE TREINO - APLICATIVO INSTALAVEL (PWA)
+FICHA DE TREINO - PACOTE INSTALAVEL (versao 3)
 
-Estes arquivos precisam ficar em um endereco https (nao funcionam abrindo direto do celular).
+PRIMEIRA INSTALACAO: envie estes arquivos para um repositorio publico do GitHub (raiz), ative o GitHub Pages e abra o endereco no Safari > Compartilhar > Adicionar a Tela de Inicio.
 
-1) Hospedar (gratis), escolha uma opcao:
-   - Netlify Drop: acesse app.netlify.com/drop, crie uma conta gratuita e arraste a PASTA com estes arquivos.
-   - GitHub Pages ou Cloudflare Pages: envie os arquivos para um repositorio/projeto e ative a publicacao.
-2) No iPhone, abra o endereco no SAFARI.
-3) Toque em Compartilhar > "Adicionar a Tela de Inicio".
-4) O icone "Ficha" aparece na tela inicial e abre como aplicativo, tambem sem internet.
-
-Observacoes:
-- Os dados ficam salvos apenas no aparelho. Use "Salvar arquivo" para guardar copias.
-- O botao "Exportar PDF" pode nao funcionar dentro do icone instalado no iPhone. Se isso acontecer, abra o endereco direto no Safari e use Compartilhar > Imprimir, ou o proprio botao.
+ATUALIZAR UMA VERSAO ANTERIOR: no repositorio, use Add file > Upload files e envie index.html e sw.js (mesmos nomes), confirmando o commit. Aguarde 1 a 2 minutos. No iPhone, feche o aplicativo por completo e abra de novo (as vezes duas vezes) para carregar a versao nova. Os dados salvos na ficha sao mantidos.

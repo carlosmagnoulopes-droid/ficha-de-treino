@@ -12,55 +12,65 @@
 <link rel="icon" href="icon-192.png">
 <title>Ficha de treino</title>
 <style>
-:root{--ink:#111827;--mut:#6b7280;--line:#d1d5db;--acc:#c2410c;--bg:#f3f4f6}
+:root{--ink:#111827;--mut:#6b7280;--line:#d1d5db;--pri:#c2410c;--page:#f3f4f6}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .wrap{max-width:1040px;margin:0 auto;padding:12px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 button{font:inherit;font-weight:600;font-size:14px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff}
 button.arm{color:#b91c1c;border-color:#b91c1c}
 .hint{color:var(--mut);font-size:13px;margin:4px 0 10px}
-.sheet{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.band{background:#111827;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.card{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+details.card summary{padding:11px 14px;font-weight:700;cursor:pointer}
+.in{padding:0 14px 14px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.sheet{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.band{background:var(--band);color:var(--bandt);padding:14px 16px;display:flex;align-items:center;gap:14px}
+.band .tt{flex:1}
 .band h1{margin:0;font-size:20px;letter-spacing:.1em}
 .band span{font-size:12px;opacity:.8}
+.band img{display:block;width:auto;max-width:45%;object-fit:contain}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
 .fields .wide{grid-column:1/-1}
 label{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:2px}
-input,select{width:100%;font:inherit;border:1px solid var(--line);border-radius:6px;padding:7px;background:#fff;color:inherit}
+.sheet label{color:var(--tx);opacity:.75}
+input[type=text],input[type=date],select{width:100%;font:inherit;border:1px solid var(--line);border-radius:6px;padding:7px;background:#fff;color:#111827}
+input[type=color]{width:100%;height:36px;border:1px solid var(--line);border-radius:6px;padding:2px;background:#fff}
 .day{padding:14px 16px;border-bottom:1px solid var(--line)}
 .dayh{display:flex;gap:8px;align-items:center;margin-bottom:8px}
-.dayh input{font-weight:700;font-size:16px}
+.dayh input[type=text]{font-weight:700;font-size:16px}
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:760px}
-th{background:#f3f4f6;font-size:11px;text-transform:uppercase;text-align:left;padding:6px;border:1px solid var(--line)}
-td{border:1px solid var(--line);padding:3px;vertical-align:top}
-td input,td select{border:0;padding:6px 5px}
-td.n{text-align:center;font-weight:700;color:var(--mut);vertical-align:middle;width:30px}
-td.ctl{white-space:nowrap;width:104px;vertical-align:middle;text-align:center}
+th{background:var(--th);color:var(--tht);font-size:11px;text-transform:uppercase;text-align:left;padding:6px;border:1px solid rgba(0,0,0,.45)}
+td{background:var(--rb);color:var(--rt);border:1px solid rgba(0,0,0,.45);padding:3px;vertical-align:top}
+td input[type=text],td select{border:0;padding:6px 5px;background:transparent;color:inherit}
+td.n{text-align:center;font-weight:700;opacity:.7;vertical-align:middle;width:30px}
+td.ctl{background:transparent;border:0;white-space:nowrap;width:104px;vertical-align:middle;text-align:center}
 td.ctl button{padding:4px 8px;font-size:13px}
-.empty{color:var(--mut);text-align:center;padding:16px;border:1px dashed var(--line);border-radius:8px}
+th.noprint{background:transparent;border:0}
+.empty{text-align:center;padding:16px;border:1px dashed var(--line);border-radius:8px;opacity:.7}
 .add{margin-top:10px}
 .pv,.pronly{display:none}
-.foot{padding:10px 16px;color:var(--mut);font-size:12px}
+.foot{padding:10px 16px;font-size:12px;opacity:.7}
 @media print{
 @page{size:A4 landscape;margin:10mm}
-body{background:#fff;font-size:11pt}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{background:var(--pbg,#fff)}
+body{font-size:11pt}
 .noprint{display:none!important}
 .wrap{max-width:none;padding:0}
 .sheet{border:0;border-radius:0}
-.band,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.fields{border:0;padding:8px 0}
-.day{page-break-after:always;border:0;padding:8px 0}
+.fields{border:0;padding:8px 4mm}
+.day{page-break-after:always;border:0;padding:8px 4mm}
 .day.last{page-break-after:auto}
 .fields input,td input,td select,.dayh input{display:none}
 .pv{display:block;white-space:pre-wrap;padding:3px;min-height:1.3em}
-.fields .pv{border-bottom:1px solid #111}
+.fields .pv{border-bottom:1px solid var(--tx)}
 .pronly{display:block;margin:6px 0;font-size:10.5pt}
 .dayh .pv{font-weight:700;font-size:14pt}
 table{min-width:0}
-td,th{border:1px solid #111}
 .tw{overflow:visible}
 }
 </style>
@@ -69,6 +79,7 @@ td,th{border:1px solid #111}
 <div class="wrap">
 <div class="bar noprint" id="bar"></div>
 <div class="hint noprint" id="msg">Dados salvos somente neste navegador. Para o PDF: toque em Exportar PDF e, na janela de impressão, escolha “Salvar como PDF”.</div>
+<div class="noprint" id="cards"></div>
 <div class="sheet" id="sheet"></div>
 </div>
 <datalist id="exlist"></datalist>
@@ -86,40 +97,59 @@ GR.forEach(g=>LIB[g].forEach(n=>EXG[n.toLowerCase()]=g));
 const dl=document.getElementById("exlist");
 GR.forEach(g=>LIB[g].forEach(n=>{const o=document.createElement("option");o.value=n;o.label=g;dl.append(o)}));
 const KEY="ficha_treino_v1";
-const blank=()=>({cliente:"",personal:"",cref:"",academia:"",objetivo:"",inicio:"",reavaliacao:"",obs:"",days:[{nome:"Treino A",exs:[]}]});
+const TH0={bg:"#ffffff",band:"#111827",bandt:"#ffffff",th:"#f3f4f6",tht:"#111827",rb:"#ffffff",rt:"#111827",tx:"#111827"};
+const PRE={"Padrão (claro)":TH0,
+"Preto e vermelho":{bg:"#000000",band:"#e8321e",bandt:"#ffffff",th:"#e8321e",tht:"#ffffff",rb:"#f5f5f5",rt:"#111111",tx:"#ffffff"},
+"Branco e azul":{bg:"#ffffff",band:"#1d4ed8",bandt:"#ffffff",th:"#1d4ed8",tht:"#ffffff",rb:"#f3f4f6",rt:"#111827",tx:"#111827"}};
+const TL={bg:"Fundo da ficha",band:"Faixa do título",bandt:"Texto da faixa",th:"Cabeçalho da tabela",tht:"Texto do cabeçalho da tabela",rb:"Fundo das linhas da tabela",rt:"Texto da tabela",tx:"Texto geral (títulos dos campos)"};
+const blank=()=>({cliente:"",personal:"",cref:"",academia:"",objetivo:"",inicio:"",reavaliacao:"",obs:"",logo:"",logoh:60,theme:{...TH0},days:[{nome:"Treino A",exs:[]}]});
 function clean(x){const b=blank();if(!x||typeof x!=="object")return b;
 const S=v=>typeof v==="string"?v.slice(0,300):"";
 ["cliente","personal","cref","academia","objetivo","inicio","reavaliacao","obs"].forEach(k=>b[k]=S(x[k]));
+if(typeof x.logo==="string"&&/^data:image\/(png|jpeg|webp);base64,/.test(x.logo)&&x.logo.length<2e6)b.logo=x.logo;
+const lh=Number(x.logoh);if(lh>=30&&lh<=200)b.logoh=lh;
+if(x.theme&&typeof x.theme==="object")Object.keys(TH0).forEach(k=>{if(/^#[0-9a-f]{6}$/i.test(x.theme[k]))b.theme[k]=x.theme[k]});
 if(Array.isArray(x.days)&&x.days.length)b.days=x.days.slice(0,12).map(d=>({nome:S(d&&d.nome),exs:(Array.isArray(d&&d.exs)?d.exs:[]).slice(0,40).map(e=>({g:GR.includes(e&&e.g)?e.g:"",n:S(e&&e.n),s:S(e&&e.s),r:S(e&&e.r),c:S(e&&e.c),d:S(e&&e.d),o:S(e&&e.o)}))}));
 return b}
 function load(){try{return clean(JSON.parse(localStorage.getItem(KEY)))}catch(e){return blank()}}
-let D=load(),newEx=null;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+let D=load(),newEx=null,logoEl=null,op=0;
+function msg(t){document.getElementById("msg").textContent=t}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){msg("Não foi possível salvar neste navegador (armazenamento cheio?). Use Salvar arquivo.")}}
 function h(tag,p,...k){const e=document.createElement(tag);for(const[a,v]of Object.entries(p||{})){if(a==="class")e.className=v;else if(a.startsWith("on"))e.addEventListener(a.slice(2),v);else e.setAttribute(a,v)}k.flat().forEach(c=>{if(c!=null)e.append(c.nodeType?c:document.createTextNode(c))});return e}
 const dmy=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?m[3]+"/"+m[2]+"/"+m[1]:v||""};
-const msg=t=>{document.getElementById("msg").textContent=t};
 function upd(){document.title="Ficha de treino"+(D.cliente?" - "+D.cliente:"");
 document.querySelectorAll(".pnc").forEach(e=>e.textContent=D.cliente);
 document.querySelectorAll(".pnp").forEach(e=>e.textContent=D.personal+(D.cref?" · CREF "+D.cref:""));
 document.querySelectorAll(".pnd").forEach(e=>e.textContent=dmy(D.inicio))}
-function inp(o,k,a){const pv=h("span",{class:"pv"},a.type==="date"?dmy(o[k]):o[k]);const el=h("input",a);el.value=o[k];
-el.oninput=()=>{o[k]=el.value;pv.textContent=a.type==="date"?dmy(el.value):el.value;save();upd()};return[el,pv]}
+function inp(o,k,a){const dt=a.type==="date",pv=h("span",{class:"pv"},dt?dmy(o[k]):o[k]),el=h("input",a);el.value=o[k];
+el.oninput=()=>{o[k]=el.value;pv.textContent=dt?dmy(el.value):el.value;save();upd()};return[el,pv]}
 function fld(lbl,k,a,wide){return h("div",{class:wide?"wide":""},h("label",{},lbl),inp(D,k,a||{type:"text"}))}
-function sel(o,k){const pv=h("span",{class:"pv"},o[k]);const el=h("select",{"aria-label":"Grupo muscular"},h("option",{value:""},"—"),GR.map(g=>h("option",{value:g},g)));el.value=o[k];
+function sel(o,k){const pv=h("span",{class:"pv"},o[k]),el=h("select",{"aria-label":"Grupo muscular"},h("option",{value:""},"—"),GR.map(g=>h("option",{value:g},g)));el.value=o[k];
 el.onchange=()=>{o[k]=el.value;pv.textContent=el.value;save()};return[el,pv]}
-function armBtn(txt,fn,cls){const b=h("button",{class:cls||""},txt);let on=false;
-b.onclick=()=>{if(!on){on=true;b.textContent="Toque de novo";b.classList.add("arm");setTimeout(()=>{on=false;b.textContent=txt;b.classList.remove("arm")},3000)}else fn()};return b}
-function slug(s){return(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
-function saveFile(){const b=new Blob([JSON.stringify(D,null,1)],{type:"application/json"}),u=URL.createObjectURL(b),a=h("a",{href:u,download:"ficha-"+(slug(D.cliente)||"treino")+".json"});
-document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);msg("Arquivo da ficha baixado.")}
+function armBtn(txt,fn,cls){const b=h("button",{class:cls||""},txt);let on=false;b.onclick=()=>{if(!on){on=true;b.textContent="Toque de novo";b.classList.add("arm");setTimeout(()=>{on=false;b.textContent=txt;b.classList.remove("arm")},3000)}else fn()};return b}
+const slug=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function saveFile(){const b=new Blob([JSON.stringify(D)],{type:"application/json"}),u=URL.createObjectURL(b),a=h("a",{href:u,download:"ficha-"+(slug(D.cliente)||"treino")+".json"});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);msg("Arquivo da ficha baixado.")}
 function openFile(f){if(!f)return;f.text().then(t=>{try{D=clean(JSON.parse(t));save();render();msg("Ficha aberta.")}catch(e){msg("Arquivo inválido.")}})}
+function applyTheme(){const s=document.getElementById("sheet");Object.keys(TH0).forEach(k=>s.style.setProperty("--"+k,D.theme[k]));document.documentElement.style.setProperty("--pbg",D.theme.bg)}
+function setLogo(){if(!logoEl)return;logoEl.style.display=D.logo?"block":"none";if(D.logo){logoEl.src=D.logo;logoEl.style.height=D.logoh+"px"}}
+function setLogoFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=Math.min(1,700/im.width),c=document.createElement("canvas");c.width=Math.round(im.width*m);c.height=Math.round(im.height*m);c.getContext("2d").drawImage(im,0,0,c.width,c.height);D.logo=c.toDataURL(f.type==="image/png"?"image/png":"image/jpeg",0.9);save();render()};im.onerror=()=>msg("Imagem inválida.");im.src=r.result};r.readAsDataURL(f)}
 function render(){
 const bar=document.getElementById("bar");bar.textContent="";
 const fi=h("input",{type:"file",accept:".json,application/json",style:"display:none"});fi.onchange=()=>{openFile(fi.files[0]);fi.value=""};
-bar.append(h("button",{class:"pri",onclick:()=>{upd();window.print()}},"Exportar PDF"),h("button",{onclick:saveFile},"Salvar arquivo"),h("button",{onclick:()=>fi.click()},"Abrir arquivo"),fi,
+bar.append(h("button",{class:"pri",onclick:()=>{upd();applyTheme();window.print()}},"Exportar PDF"),h("button",{onclick:saveFile},"Salvar arquivo"),h("button",{onclick:()=>fi.click()},"Abrir arquivo"),fi,
 armBtn("Nova ficha",()=>{D=blank();save();render();msg("Ficha nova criada.")}));
+const pr=h("div",{class:"row"},Object.keys(PRE).map(n=>h("button",{onclick:()=>{D.theme={...PRE[n]};save();render()}},n)));
+const cg=h("div",{class:"cgrid"},Object.keys(TL).map(k=>{const c=h("input",{type:"color","aria-label":TL[k]});c.value=D.theme[k];c.oninput=()=>{D.theme[k]=c.value;applyTheme();save()};return h("div",{},h("label",{},TL[k]),c)}));
+const lf=h("input",{type:"file",accept:"image/*",style:"display:none"});lf.onchange=()=>{setLogoFile(lf.files[0]);lf.value=""};
+const rg=h("input",{type:"range",min:30,max:200,step:5,style:"flex:1;min-width:140px"});rg.value=D.logoh;rg.oninput=()=>{D.logoh=+rg.value;setLogo();save()};
+const ap=h("details",{class:"card"},h("summary",{},"Aparência e logomarca"),h("div",{class:"in"},h("label",{},"Esquemas prontos"),pr,cg,
+h("div",{class:"row"},h("button",{onclick:()=>lf.click()},D.logo?"Trocar logomarca":"Incluir logomarca"),lf,D.logo?h("button",{onclick:()=>{D.logo="";save();render()}},"Remover logomarca"):null),
+D.logo?h("div",{class:"row"},h("label",{style:"margin:0"},"Altura da logo"),rg):null));
+ap.open=!!op;ap.ontoggle=()=>{op=ap.open?1:0};
+const cards=document.getElementById("cards");cards.textContent="";cards.append(ap);
 const sh=document.getElementById("sheet");sh.textContent="";
-sh.append(h("div",{class:"band"},h("h1",{},"FICHA DE TREINO"),h("span",{},"Musculação")),
+logoEl=h("img",{alt:"Logomarca"});
+sh.append(h("div",{class:"band"},logoEl,h("div",{class:"tt"},h("h1",{},"FICHA DE TREINO"),h("span",{},"Musculação"))),
 h("div",{class:"fields"},fld("Cliente","cliente",{type:"text",placeholder:"Nome do cliente"}),fld("Personal / professor","personal",{type:"text",placeholder:"Nome do personal"}),fld("CREF","cref",{type:"text"}),fld("Academia","academia",{type:"text"}),fld("Objetivo","objetivo",{type:"text"}),fld("Início","inicio",{type:"date"}),fld("Reavaliação","reavaliacao",{type:"date"}),fld("Observações gerais","obs",{type:"text"},true)));
 D.days.forEach((d,di)=>{
 const nm=inp(d,"nome",{type:"text","aria-label":"Nome do treino",placeholder:"Nome do treino"});
@@ -139,7 +169,7 @@ h("button",{class:"add noprint",onclick:()=>{newEx={g:"",n:"",s:"",r:"",c:"",d:"
 h("div",{class:"pronly",style:"margin-top:18px"},"Assinatura do personal: ______________________________    Assinatura do cliente: ______________________________")))});
 sh.append(h("div",{class:"noprint",style:"padding:0 16px 8px"},h("button",{onclick:()=>{D.days.push({nome:"Treino "+String.fromCharCode(65+D.days.length),exs:[]});save();render()}},"＋ Novo treino")),
 h("div",{class:"foot noprint"},"A ficha fica salva apenas neste navegador. Use “Salvar arquivo” para guardar ou enviar a ficha ao cliente."));
-upd()}
+setLogo();applyTheme();upd()}
 render();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
