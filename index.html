@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ficha de treino</title>
+<title>Ficha de treino - Método Pacholok</title>
 <style>
 :root{--bg:#fff;--tx:#111827;--pbg:#fff;--ink:#111827;--mut:#6b7280;--line:#d1d5db;--pri:#c2410c;--page:#f3f4f6}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:12px}
+.wrap{max-width:1180px;margin:0 auto;padding:12px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 button{font:inherit;font-weight:600;font-size:14px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 button:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
@@ -37,7 +37,7 @@ input[type=color]{width:100%;height:36px;border:1px solid var(--line);border-rad
 .dayh{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .dayh input[type=text]{font-weight:700;font-size:16px}
 .tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:760px}
+table{width:100%;border-collapse:collapse;min-width:980px}
 th{background:var(--th);color:var(--tht);font-size:11px;text-transform:uppercase;text-align:left;padding:6px;border:1px solid var(--bd)}
 td{background:var(--rb);color:var(--rt);border:1px solid var(--bd);padding:3px;vertical-align:top}
 td input[type=text],td select{border:0;padding:6px 5px;background:transparent;color:inherit}
@@ -57,7 +57,12 @@ th.noprint{background:transparent;border:0}
 .ac-item:hover,.ac-item.active{background:#f3f4f6}
 .ac-item .grp{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--mut);white-space:nowrap}
 .ac-empty{padding:9px 10px;font-size:13px;color:var(--mut)}
-@media (max-width:700px){
+.series-grid{display:grid;grid-template-columns:repeat(4,minmax(54px,1fr));gap:4px}
+.series-grid.s3{grid-template-columns:repeat(3,minmax(54px,1fr))}
+.series-grid .sbox{display:flex;flex-direction:column;gap:2px}
+.series-grid .sbox span{font-size:9px;font-weight:700;text-transform:uppercase;opacity:.65}
+.series-grid input{text-align:center;padding:5px 2px;font-size:13px}
+@media (max-width:820px){
 .tw{overflow:visible}
 table{min-width:0;display:block}
 thead{display:none}
@@ -68,9 +73,10 @@ td.n{display:none}
 td[data-label]::before{content:attr(data-label);display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:var(--mut);margin-bottom:2px}
 .sheet td[data-label]::before{color:var(--rt);opacity:.65}
 td[data-label="Grupo"]{grid-column:2/3;grid-row:1}
-td[data-label="Séries"]{grid-column:1/2;grid-row:1}
+td[data-label="Técnica"]{grid-column:1/-1}
 td[data-label="Exercício"]{grid-column:1/-1}
-td[data-label="Reps"],td[data-label="Carga"],td[data-label="Descanso"]{grid-column:span 1}
+td[data-label="Séries"]{grid-column:1/-1}
+td[data-label="Descanso"]{grid-column:1/2}
 td[data-label="Observações"]{grid-column:1/-1}
 td.ctl{grid-column:1/-1;display:flex;gap:8px;border-top:1px solid var(--bd);margin-top:6px;padding-top:8px}
 td.ctl button{flex:1;min-height:44px;padding:10px}
@@ -80,12 +86,14 @@ td select{appearance:none;-webkit-appearance:none;background-image:linear-gradie
 .dayh{flex-wrap:wrap}
 .add{margin-top:12px}
 .ac-item{padding:11px 10px;font-size:15px}
+.series-grid{grid-template-columns:repeat(2,1fr)}
+.series-grid.s3{grid-template-columns:repeat(3,1fr)}
 }
 @media print{
 @page{size:A4 landscape;margin:10mm}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html,body{background:var(--pbg,#fff)}
-body{font-size:11pt}
+body{font-size:10pt}
 .noprint{display:none!important}
 .wrap{max-width:none;padding:0}
 .sheet{border:0;border-radius:0}
@@ -107,6 +115,10 @@ td.n{display:table-cell}
 td[data-label]::before{content:none}
 td.ctl{display:none}
 .ac-list{display:none!important}
+.series-grid{display:flex;gap:4px}
+.series-grid .sbox span{font-size:8px}
+.series-grid input{display:none}
+.series-grid .pv{display:block;font-size:10pt;font-weight:700;text-align:center}
 .tw{overflow:visible}
 html,body{height:auto;overflow:visible}
 .sheet{overflow:visible}
@@ -129,25 +141,34 @@ const LIB={
 "TRÍCEPS":["Tríceps corda no cabo","Tríceps barra no cabo","Tríceps testa","Tríceps francês","Mergulho entre bancos","Supino fechado"],
 "PEITO":["Supino reto com barra","Supino reto com halteres","Supino inclinado com halteres","Peck deck","Crucifixo com halteres","Crossover no cabo","Flexão de braços"],
 "OMBROS":["Desenvolvimento com halteres","Desenvolvimento na máquina","Elevação lateral com halteres","Elevação lateral no cabo","Elevação frontal","Crucifixo inverso","Encolhimento com halteres"],
-"PERNAS":["Agachamento livre","Leg press 45°","Cadeira extensora","Mesa flexora","Stiff com barra","Afundo com halteres","Agachamento búlgaro","Cadeira abdutora","Elevação pélvica","Panturrilha em pé","Panturrilha sentado"],
-"ABDÔMEN":["Abdominal na máquina","Abdominal infra no solo","Elevação de pernas na barra","Abdominal no cabo","Prancha"]};
+"PERNAS":["Agachamento livre","Leg press 45°","Cadeira extensora","Mesa flexora","Stiff com barra","Afundo com halteres","Agachamento búlgaro","Cadeira abdutora","Elevação pélvica","Panturrilha em pé","Panturrilha sentado","Panturrilha em pé na máquina ou Smith com step"],
+"ABDÔMEN":["Abdominal na máquina","Abdominal infra no solo","Elevação de pernas na barra","Abdominal no cabo","Prancha","Abdominal supra na prancha","Abdominal infra na torre"],
+"LOMBAR":["Lombar no banco romano","Meio terra"]};
 const GR=Object.keys(LIB),EXG={},ALL=[];
 const norm=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 GR.forEach(g=>LIB[g].forEach(n=>{EXG[norm(n)]=g;ALL.push({n,g})}));
-const KEY="ficha_treino_v1";
+const KEY="ficha_treino_v2";
 const TH0={bg:"#ffffff",band:"#111827",bandt:"#ffffff",th:"#f3f4f6",tht:"#111827",rb:"#ffffff",rt:"#111827",tx:"#111827",bd:"#111827"};
 const PRE={"Padrão (claro)":TH0,
+"Preto e dourado (Pacholok)":{bg:"#0d0d0d",band:"#111111",bandt:"#d4af37",th:"#d4af37",tht:"#111111",rb:"#181818",rt:"#f3f4f6",tx:"#f3f4f6",bd:"#d4af37"},
 "Preto e vermelho":{bg:"#000000",band:"#e8321e",bandt:"#ffffff",th:"#e8321e",tht:"#ffffff",rb:"#f5f5f5",rt:"#111111",tx:"#ffffff",bd:"#111111"},
 "Branco e azul":{bg:"#ffffff",band:"#1d4ed8",bandt:"#ffffff",th:"#1d4ed8",tht:"#ffffff",rb:"#f3f4f6",rt:"#111827",tx:"#111827",bd:"#111827"}};
 const TL={bg:"Fundo da ficha",band:"Faixa do título",bandt:"Texto da faixa",th:"Cabeçalho da tabela",tht:"Texto do cabeçalho da tabela",rb:"Fundo das linhas da tabela",rt:"Texto da tabela",tx:"Texto geral (títulos dos campos)",bd:"Bordas da tabela"};
-const blank=()=>({cliente:"",personal:"",cref:"",academia:"",objetivo:"",inicio:"",reavaliacao:"",obs:"",logo:"",logoh:60,theme:{...TH0},days:[{nome:"Treino A",exs:[]}]});
+const blankEx=()=>({g:"",n:"",t:"",s1:"",s2:"",s3:"",s4:"",d:"",o:"",ns:4});
+const blank=()=>({cliente:"",personal:"",cref:"",academia:"",objetivo:"",inicio:"",reavaliacao:"",obs:"",logo:"",logoh:60,theme:{...TH0},days:[
+{nome:"Treino A — Segunda",exs:[]},
+{nome:"Treino B — Terça",exs:[]},
+{nome:"Treino C — Quarta",exs:[]},
+{nome:"Treino D — Sexta",exs:[]},
+{nome:"Treino E — Sábado",exs:[]}
+]});
 function clean(x){const b=blank();if(!x||typeof x!=="object")return b;
 const S=v=>typeof v==="string"?v.slice(0,300):"";
 ["cliente","personal","cref","academia","objetivo","inicio","reavaliacao","obs"].forEach(k=>b[k]=S(x[k]));
 if(typeof x.logo==="string"&&/^data:image\/(png|jpeg|webp);base64,/.test(x.logo)&&x.logo.length<1e6)b.logo=x.logo;
 const lh=Number(x.logoh);if(lh>=30&&lh<=200)b.logoh=lh;
 if(x.theme&&typeof x.theme==="object")Object.keys(TH0).forEach(k=>{if(/^#[0-9a-f]{6}$/i.test(x.theme[k]))b.theme[k]=x.theme[k]});
-if(Array.isArray(x.days)&&x.days.length)b.days=x.days.slice(0,12).map(d=>({nome:S(d&&d.nome),exs:(Array.isArray(d&&d.exs)?d.exs:[]).slice(0,40).map(e=>({g:GR.includes(e&&e.g)?e.g:"",n:S(e&&e.n),s:S(e&&e.s),r:S(e&&e.r),c:S(e&&e.c),d:S(e&&e.d),o:S(e&&e.o)}))}));
+if(Array.isArray(x.days)&&x.days.length)b.days=x.days.slice(0,12).map(d=>({nome:S(d&&d.nome),exs:(Array.isArray(d&&d.exs)?d.exs:[]).slice(0,40).map(e=>{const ns=Number(e&&e.ns);return{g:GR.includes(e&&e.g)?e.g:"",n:S(e&&e.n),t:S(e&&e.t),s1:S(e&&e.s1),s2:S(e&&e.s2),s3:S(e&&e.s3),s4:S(e&&e.s4),d:S(e&&e.d),o:S(e&&e.o),ns:ns===3?3:4}})}));
 return b}
 function load(){try{return clean(JSON.parse(localStorage.getItem(KEY)))}catch(e){return blank()}}
 let D=load(),newEx=null,logoEl=null,op=0,saveT=null;
@@ -205,6 +226,22 @@ function hl(){list.querySelectorAll(".ac-item").forEach((el,i)=>{el.classList.to
 input.addEventListener("blur",()=>setTimeout(close,120));
 return wrap;
 }
+function seriesCell(ex,onChange){
+const wrap=h("div",{class:"series-grid"+(ex.ns===3?" s3":"")});
+const keys=ex.ns===3?["s1","s2","s3"]:["s1","s2","s3","s4"];
+keys.forEach((k,i)=>{
+const pv=h("span",{class:"pv"},ex[k]);
+const el=h("input",{type:"text",inputmode:"text",placeholder:i===0?"15-20":"", "aria-label":(i+1)+"ª série"});
+el.value=ex[k];
+el.oninput=()=>{ex[k]=el.value;pv.textContent=el.value;saveSoon()};
+wrap.append(h("div",{class:"sbox"},h("span",{},(i+1)+"ª"),el,pv));
+});
+const nsSel=h("select",{"aria-label":"Número de séries"});
+[3,4].forEach(n=>nsSel.append(h("option",{value:n},n+" séries")));
+nsSel.value=ex.ns;
+nsSel.onchange=()=>{ex.ns=+nsSel.value;save();onChange()};
+return h("div",{},wrap,h("div",{style:"margin-top:4px"},nsSel));
+}
 function render(){
 const bar=document.getElementById("bar");bar.textContent="";
 const fi=h("input",{type:"file",accept:".json,application/json",style:"display:none"});fi.onchange=()=>{openFile(fi.files[0]);fi.value=""};
@@ -221,19 +258,18 @@ ap.open=!!op;ap.ontoggle=()=>{op=ap.open?1:0};
 const cards=document.getElementById("cards");cards.textContent="";cards.append(ap);
 const sh=document.getElementById("sheet");sh.textContent="";
 logoEl=h("img",{alt:"Logomarca"});
-sh.append(h("div",{class:"band"},logoEl,h("div",{class:"tt"},h("h1",{},"FICHA DE TREINO"),h("span",{},"Musculação"))),
+sh.append(h("div",{class:"band"},logoEl,h("div",{class:"tt"},h("h1",{},"FICHA DE TREINO"),h("span",{},"Método Pacholok — ABCDE · 5 dias por semana"))),
 h("div",{class:"fields"},fld("Aluno","cliente",{type:"text",placeholder:"Nome do aluno"}),fld("Personal / professor","personal",{type:"text",placeholder:"Nome do personal"}),fld("CREF","cref",{type:"text"}),fld("Academia","academia",{type:"text"}),fld("Objetivo","objetivo",{type:"text"}),fld("Início","inicio",{type:"date"}),fld("Reavaliação","reavaliacao",{type:"date"}),fld("Observações gerais","obs",{type:"text"},true)));
 D.days.forEach((d,di)=>{
 const nm=inp(d,"nome",{type:"text","aria-label":"Nome do treino",placeholder:"Nome do treino"});
 const rows=d.exs.map((ex,i)=>{
 const g=sel(ex,"g"),
 n=inp(ex,"n",{type:"text",placeholder:"Exercício","aria-label":"Exercício",autocapitalize:"off",autocorrect:"off"}),
-s=inp(ex,"s",{type:"text",inputmode:"numeric",placeholder:"3","aria-label":"Séries"}),
-r=inp(ex,"r",{type:"text",inputmode:"text",placeholder:"ex.: 10-12","aria-label":"Repetições",autocapitalize:"off",autocorrect:"off"}),
-c=inp(ex,"c",{type:"text",inputmode:"text",placeholder:"kg","aria-label":"Carga",autocapitalize:"off",autocorrect:"off"}),
-dd=inp(ex,"d",{type:"text",inputmode:"text",placeholder:"60 s","aria-label":"Descanso",autocapitalize:"off",autocorrect:"off"}),
+t=inp(ex,"t",{type:"text",placeholder:"Técnica (ex.: Progressão de carga e drop)","aria-label":"Técnica"}),
+dd=inp(ex,"d",{type:"text",inputmode:"text",placeholder:"ex.: 45 seg / 2 a 3 min","aria-label":"Descanso",autocapitalize:"off",autocorrect:"off"}),
 o=inp(ex,"o",{type:"text",placeholder:"Observações","aria-label":"Observações"});
 const ac=makeAuto(ex,n[0],it=>{g[0].value=it.g;g[1].textContent=it.g;save()});
+const sc=seriesCell(ex,render);
 if(ex===newEx){n[0].setAttribute("data-new","1");newEx=null}
 const mv=k=>{const j=i+k;if(j<0||j>=d.exs.length)return;[d.exs[i],d.exs[j]]=[d.exs[j],d.exs[i]];save();render()};
 const up=h("button",{onclick:()=>mv(-1),"aria-label":"Subir"},"↑");if(i===0)up.disabled=true;
@@ -242,18 +278,17 @@ return h("tr",{},
 h("td",{class:"n"},i+1),
 h("td",{"data-label":"Grupo"},g),
 h("td",{"data-label":"Exercício",style:"min-width:200px"},ac,n[1]),
-h("td",{"data-label":"Séries",style:"width:58px"},s),
-h("td",{"data-label":"Reps",style:"width:84px"},r),
-h("td",{"data-label":"Carga",style:"width:72px"},c),
-h("td",{"data-label":"Descanso",style:"width:84px"},dd),
-h("td",{"data-label":"Observações",style:"min-width:140px"},o),
+h("td",{"data-label":"Técnica",style:"min-width:160px"},t),
+h("td",{"data-label":"Séries",style:"min-width:210px"},sc),
+h("td",{"data-label":"Descanso",style:"width:92px"},dd),
+h("td",{"data-label":"Observações",style:"min-width:130px"},o),
 h("td",{class:"ctl noprint"},up," ",dn," ",h("button",{onclick:()=>{d.exs.splice(i,1);save();render()},"aria-label":"Remover"},"✕")))});
-const head=h("tr",{},["Nº","Grupo","Exercício","Séries","Reps","Carga","Descanso","Observações"].map(t=>h("th",{scope:"col"},t)),h("th",{class:"noprint"},""));
+const head=h("tr",{},["Nº","Grupo","Exercício","Técnica","Séries","Descanso","Observações"].map(t=>h("th",{scope:"col"},t)),h("th",{class:"noprint"},""));
 const tbl=d.exs.length?h("div",{class:"tw"},h("table",{},h("thead",{},head),h("tbody",{},rows))):h("div",{class:"empty noprint"},"Nenhum exercício ainda. Toque em “＋ Adicionar exercício”.");
 sh.append(h("div",{class:"day"+(di===D.days.length-1?" last":"")},
 h("div",{class:"pronly"},h("b",{},"Aluno: "),h("span",{class:"pnc"})," · ",h("b",{},"Personal: "),h("span",{class:"pnp"})," · ",h("b",{},"Início: "),h("span",{class:"pnd"})),
 h("div",{class:"dayh"},nm,D.days.length>1?armBtn("Excluir treino",()=>{D.days.splice(di,1);save();render()},"noprint"):null),tbl,
-h("button",{class:"add noprint",onclick:()=>{newEx={g:"",n:"",s:"",r:"",c:"",d:"",o:""};d.exs.push(newEx);save();render();const t=document.querySelector("[data-new]");if(t){t.focus();t.scrollIntoView({behavior:"smooth",block:"center"})}}},"＋ Adicionar exercício")))});
+h("button",{class:"add noprint",onclick:()=>{newEx={...blankEx()};d.exs.push(newEx);save();render();const t=document.querySelector("[data-new]");if(t){t.focus();t.scrollIntoView({behavior:"smooth",block:"center"})}}},"＋ Adicionar exercício")))});
 sh.append(h("div",{class:"noprint",style:"padding:0 16px 8px"},h("button",{onclick:()=>{D.days.push({nome:"Treino "+String.fromCharCode(65+D.days.length),exs:[]});save();render()}},"＋ Novo treino")),
 h("div",{class:"foot noprint"},"A ficha fica salva apenas neste navegador. Use “Salvar arquivo” para guardar ou enviar a ficha ao aluno."));
 setLogo();applyTheme();upd()}
